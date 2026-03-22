@@ -1,0 +1,24 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model List<Marca>
+
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        Marcas
+    </a>
+    <ul class="dropdown-menu">
+        @foreach (Marca marca in Model)
+        {
+            <li>
+                <a class="dropdown-item" asp-controller="Cubos"
+                   asp-action="CubosMarca"
+                   asp-route-idMarca="@marca.IdMarca">
+                    @marca.Nombre
+                </a>
+            </li>
+        }
+    </ul>
+</li>

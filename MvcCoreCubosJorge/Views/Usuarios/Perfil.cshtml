@@ -1,0 +1,30 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model Usuario
+
+<h1>Bienvenido!!! @Context.User.Identity.Name</h1>
+
+<ul class="list-group">
+    <li class="list-group-item">
+        Email: @Context.User.FindFirst(ClaimTypes.Email).Value
+    </li>
+    <li class="list-group-item">
+        Rol: @Context.User.FindFirst(ClaimTypes.Role).Value
+    </li>
+@*     <li class="list-group-item">
+        Departamento: @Context.User.FindFirst("Departamento").Value
+    </li> *@
+</ul>
+
+<h4>Todos los Claims del usuario</h4>
+<ul>
+    @foreach (Claim claim in Context.User.Claims)
+    {
+        <li>
+            @claim.Type: <b>@claim.Value</b>
+        </li>
+    }
+</ul>

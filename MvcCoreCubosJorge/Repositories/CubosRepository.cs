@@ -37,5 +37,59 @@ namespace MvcCoreCubosJorge.Repositories
                 .ToListAsync();
         }
 
+        public async Task<List<Cubo>> GetCubosCarrito(List<int> idsCubos)
+        {
+            return await this.context.Cubos
+                .Where(c => idsCubos.Contains(c.IdCubo))
+                .ToListAsync();
+        }
+
+        public async Task<List<Cubo>> GetCubosNoCarrito(List<int> idsCubos)
+        {
+            return await this.context.Cubos
+                .Where(c => !idsCubos.Contains(c.IdCubo))
+                .ToListAsync();
+        }
+
+        public async Task RealizarPedidoAsync(List<int> idsCubos, int idUsuario)
+        {
+            // 1. AGRUPAR LOS CUBOS DE LA SESSION
+            // Ejemplo: Si en el carrito hay [1, 1, 3], esto lo agrupa en:
+            // Cubo 1 -> Cantidad: 2
+            // Cubo 3 -> Cantidad: 1
+            var agrupacionCubos = idsCubos.GroupBy(id => id).ToList();
+
+            List<int> idsUnicos = agrupacionCubos.Select(g => g.Key).ToList();
+            List<Cubo> cubosBD = await this.context.Cubos
+                .Where(c => idsUnicos.Contains(c.IdCubo))
+                .ToListAsync();
+
+            foreach (var grupo in agrupacionCubos)
+            {
+                int idCubo = grupo.Key;
+                int cantidad = grupo.Count();
+
+                // Buscamos la info del cubo para sacar el precio
+                Cubo cuboInfo = cubosBD.FirstOrDefault(c => c.IdCubo == idCubo);
+
+                if (cuboInfo != null)
+                {
+                    // Creamos el registro para esta línea del carrito
+                    Compra nuevaCompra = new Compra
+                    {
+                        IdUsuario = idUsuario,
+                        IdCubo = idCubo,
+                        Cantidad = cantidad,
+                        Precio = cuboInfo.Precio, // Guarda el precio unitario
+                        FechaCompra = DateTime.Now
+                    };
+
+                    // Lo añadimos al contexto
+                    await this.context.Compras.AddAsync(nuevaCompra);
+                }
+            }
+            await this.context.SaveChangesAsync();
+        }
+
     }
 }

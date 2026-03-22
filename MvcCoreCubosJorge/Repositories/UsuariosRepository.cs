@@ -2,6 +2,7 @@
 using MvcCoreCubosJorge.Data;
 using MvcCoreCubosJorge.Models;
 using MvcCoreCubosJorge.Helpers;
+using System.Threading.Tasks;
 
 namespace MvcCoreCubosJorge.Repositories
 {
@@ -60,14 +61,15 @@ namespace MvcCoreCubosJorge.Repositories
         {
             Usuario user = await this.context.Usuarios
                 .FirstOrDefaultAsync(u => u.Email == email);
-            SeguridadUsuario userSecurity = await this.context.SeguridadUsuarios
-                .FirstOrDefaultAsync(s => s.IdUsuario == user.IdUsuario);
+
             if(user == null)
             {
                 return null;
             }
             else
             {
+                SeguridadUsuario userSecurity = await this.context.SeguridadUsuarios
+                    .FirstOrDefaultAsync(s => s.IdUsuario == user.IdUsuario);
                 string salt = userSecurity.Salt;
                 byte[] temp =
                     HelperCryptography.EncryptPassword(password, salt);
@@ -87,6 +89,10 @@ namespace MvcCoreCubosJorge.Repositories
             }
         }
 
+        public async Task<Usuario> GetUsuarioAsync(int IdUsuario)
+        {
+            return await this.context.Usuarios.FirstOrDefaultAsync(u => u.IdUsuario == IdUsuario);
+        }
 
 
 

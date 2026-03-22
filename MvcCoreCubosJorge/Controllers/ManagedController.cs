@@ -44,13 +44,29 @@ namespace MvcCoreCubosJorge.Controllers
                 Claim claimRol = new Claim(ClaimTypes.Role, user.Rol);
                 identity.AddClaim(claimRol);
 
+                Claim claimEmail = new Claim(ClaimTypes.Email, user.Email);
+                identity.AddClaim(claimEmail);
+
                 ClaimsPrincipal userPrincipal =
                     new ClaimsPrincipal(identity);
                 await HttpContext.SignInAsync(
                     CookieAuthenticationDefaults.AuthenticationScheme, userPrincipal);
 
-                ViewData["MENSAJE"] = "Credenciales correctas";
-                return RedirectToAction("Index", "Cubos");
+                string controller =
+                    TempData["controller"].ToString();
+
+                string action =
+                    TempData["action"].ToString();
+
+                if (TempData["idCubo"] != null)
+                {
+                    string id = TempData["idCubo"].ToString();
+                    return RedirectToAction(action, controller, new { id = id });
+                }
+                else
+                {
+                    return RedirectToAction(action, controller);
+                }
             }
             else
             {
@@ -65,9 +81,9 @@ namespace MvcCoreCubosJorge.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Register(string nombre, string email, string password, string rol, string imagenPefil)
+        public async Task<IActionResult> Register(string nombre, string email, string password, string rol, string imagenPerfil)
         {
-            bool registrado = await this.repoUsuarios.RegisterUserAsync(nombre, email, password, rol, imagenPefil);
+            bool registrado = await this.repoUsuarios.RegisterUserAsync(nombre, email, password, rol, imagenPerfil);
             if (registrado)
             {
                 ViewData["MENSAJE"] = "Registrado correctamente";
@@ -78,6 +94,17 @@ namespace MvcCoreCubosJorge.Controllers
                 ViewData["MENSAJE"] = "No se ha registado correctamente";
                 return View();
             }
+        }
+
+        public async Task<IActionResult> LogOut()
+        {
+            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            return RedirectToAction("Index", "Home");
+        }
+
+        public async Task<IActionResult> AccessDenied()
+        {
+            return View();
         }
     }
 }

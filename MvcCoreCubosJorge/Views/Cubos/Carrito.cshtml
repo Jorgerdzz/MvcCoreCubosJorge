@@ -1,0 +1,33 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model List<Cubo>
+
+@if(Model != null)
+{
+    @foreach (Cubo cubo in Model)
+    {
+        <div class="card" style="width: 18rem;">
+            <img src="@cubo.Imagen" class="card-img-top" alt="...">
+            <div class="card-body">
+                <h5 class="card-title">@cubo.Nombre</h5>
+                <p class="card-text">Modelo: @cubo.Modelo</p>
+                <p class="card-text">Precio: @cubo.Precio</p>
+                <a asp-controller="Cubos" asp-action="Details" asp-route-idCubo="@cubo.IdCubo" class="btn btn-primary">Details</a>
+                <a asp-controller="Cubos" asp-action="Carrito" asp-route-idEliminar="@cubo.IdCubo" class="btn btn-danger">Eliminar del carrito</a>
+            </div>
+        </div>
+    }
+
+    <hr />
+    <div class="mt-3">
+        <h3>Total a pagar: @Model.Sum(c => c.Precio) €</h3>
+        <a asp-controller="Cubos" asp-action="ProcesarCompra" class="btn btn-success btn-lg">
+            Realizar Compra
+        </a>
+    </div>
+}
+
+<h2 style="color:red">@ViewData["MENSAJE"]</h2>

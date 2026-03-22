@@ -15,5 +15,7 @@ namespace MvcCoreCubosJorge.Data
 
         public DbSet<SeguridadUsuario> SeguridadUsuarios { get; set; }
 
+        public DbSet<Compra> Compras { get; set; }
+
     }
 }

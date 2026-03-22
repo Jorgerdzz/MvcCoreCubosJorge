@@ -28,11 +28,12 @@
                         </li>
                         @await Component.InvokeAsync("MenuMarcas")
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Managed" asp-action="LogIn">LogIn</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Cubos" asp-action="CubosFavoritos">Favoritos</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Managed" asp-action="Register">Registrarse</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Cubos" asp-action="Carrito">Carrito</a>
                         </li>
+                        <partial name="_MenuUsuario" />
                     </ul>
                 </div>
             </div>

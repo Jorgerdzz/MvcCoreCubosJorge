@@ -16,6 +16,8 @@
                 <p class="card-text">Modelo: @cubo.Modelo</p>
                 <p class="card-text">Precio: @cubo.Precio</p>
                 <a asp-controller="Cubos" asp-action="Details" asp-route-idCubo="@cubo.IdCubo" class="btn btn-primary">Details</a>
+                <a asp-controller="Cubos" asp-action="Index" asp-route-idFavorito="@cubo.IdCubo" class="btn btn-success">Favorito</a>
+                <a asp-controller="Cubos" asp-action="Index" asp-route-idCubo="@cubo.IdCubo" class="btn btn-warning">Carrito</a>
             </div>
         </div>
     }
